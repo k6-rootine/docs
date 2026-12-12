@@ -57,10 +57,16 @@ Cette unité regroupe les procédures et fonctions utilitaires du programme.</p>
 <td class="itemcode"><code>function <strong><a href="Utilities.html#waitKeyUntil-Int64-LongInt-Char-">waitKeyUntil</a></strong>(deadline: Int64; countdownRow: LongInt; var key: Char): Boolean;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>function <strong><a href="Utilities.html#readIntegerUntil-String-LongInt-LongInt-Int64-LongInt-Boolean-">readIntegerUntil</a></strong>(prompt: String; minValue, maxValue: LongInt; deadline: Int64; countdownRow: LongInt; var timedOut: Boolean): LongInt;</code></td>
+<td class="itemcode"><code>function <strong><a href="Utilities.html#waitKeyCodeUntil-Int64-LongInt-Char-Char-">waitKeyCodeUntil</a></strong>(deadline: Int64; countdownRow: LongInt; var key, code: Char): Boolean;</code></td>
 </tr>
 <tr class="list visibility-published">
+<td class="itemcode"><code>function <strong><a href="Utilities.html#readIntegerUntil-String-LongInt-LongInt-Int64-LongInt-Boolean-">readIntegerUntil</a></strong>(prompt: String; minValue, maxValue: LongInt; deadline: Int64; countdownRow: LongInt; var timedOut: Boolean): LongInt;</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code>function <strong><a href="Utilities.html#readInteger-String-LongInt-LongInt-">readInteger</a></strong>(prompt: String; minValue, maxValue: LongInt): LongInt;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code>function <strong><a href="Utilities.html#readIntegerAt-String-LongInt-LongInt-LongInt-">readIntegerAt</a></strong>(prompt: String; minValue, maxValue, column: LongInt): LongInt;</code></td>
 </tr>
 <tr class="list2 visibility-published">
 <td class="itemcode"><code>procedure <strong><a href="Utilities.html#enterArea-LongInt-LongInt-LongInt-LongInt-">enterArea</a></strong>(x1, y1, x2, y2: LongInt);</code></td>
@@ -164,7 +170,7 @@ Vérifie qu'un prénom est valide</p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
 <dt>fullname</dt>
-<dd>le prénom à vérifier</dd>
+<dd>Le prénom à vérifier</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
 <p class="return">Vrai si le prénom est valide</p></td></tr>
@@ -175,7 +181,7 @@ Vérifie qu'un prénom est valide</p>
 </tr>
 <tr><td colspan="1">
 <p>
-Calcule la phase de croissance d'un arbre selon te temps écoulé</p>
+Calcule la phase de croissance d'un arbre selon le temps écoulé</p>
 <p>
  Les phases 1 à nbPhases - 1 se succèdent à intervalles réguliers (croissance linéaire) pendant la session, sauf pendant ses 5 dernières secondes. La dernière phase (nbPhases) n'est affichée que pendant ces 5 dernières secondes, jusqu'à la fin de la session.    </p>
 <h6 class="description_section">Paramètres</h6>
@@ -231,6 +237,29 @@ Attend une touche, avec une limite de temps éventuelle</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
+<td class="itemcode"><span id="waitKeyCodeUntil-Int64-LongInt-Char-Char-"></span><code>function <strong>waitKeyCodeUntil</strong>(deadline: Int64; countdownRow: LongInt; var key, code: Char): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Comme waitKeyUntil, mais garde le second code des touches spéciales</p>
+<p>
+     </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>deadline</dt>
+<dd>La fin de l'attente, en millisecondes, ou 0 s'il n'y a pas de limite de temps</dd>
+<dt>countdownRow</dt>
+<dd>La ligne de la fenêtre courante où le temps restant est affiché</dd>
+<dt>key</dt>
+<dd>La touche pressée, ou KEY_SPECIAL si c'est une touche spéciale</dd>
+<dt>code</dt>
+<dd>Le second code d'une touche spéciale (#75 flèche gauche, #77 flèche droite), sinon #0</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
+<p class="return">Vrai si une touche a été pressée. Faux si le temps est écoulé</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
 <td class="itemcode"><span id="readIntegerUntil-String-LongInt-LongInt-Int64-LongInt-Boolean-"></span><code>function <strong>readIntegerUntil</strong>(prompt: String; minValue, maxValue: LongInt; deadline: Int64; countdownRow: LongInt; var timedOut: Boolean): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
@@ -251,10 +280,10 @@ Lit un nombre entier compris dans un intervalle, avec une limite de temps évent
 <dt>countdownRow</dt>
 <dd>La ligne de la fenêtre courante où le temps restant est affiché</dd>
 <dt>timedOut</dt>
-<dd>Vrai si la saise s'est arrêtée parce que le temps est écoulé</dd>
+<dd>Vrai si la saisie s'est arrêtée parce que le temps est écoulé</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Le nombre saisi. Si le temps est écoule, la valeur renvoyée n'est pas significative</p></td></tr>
+<p class="return">Le nombre saisi. Si le temps est écoulé, la valeur renvoyée n'est pas significative</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
@@ -273,6 +302,29 @@ Lit un nombre entier compris dans un intervalle, sans limite de temps</p>
 <dd>La plus petite valeur acceptée</dd>
 <dt>maxValue</dt>
 <dd>La plus grande valeur acceptée</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
+<p class="return">Le nombre saisi</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="readIntegerAt-String-LongInt-LongInt-LongInt-"></span><code>function <strong>readIntegerAt</strong>(prompt: String; minValue, maxValue, column: LongInt): LongInt;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Lit un nombre entier compris dans un intervalle, à partir d'une colonne donnée de la ligne courante</p>
+<p>
+ Le message d'erreur est écrit sur la ligne située sous la saisie.     </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>prompt</dt>
+<dd>Le message affiché devant la saisie</dd>
+<dt>minValue</dt>
+<dd>La plus petite valeur acceptée</dd>
+<dt>maxValue</dt>
+<dd>La plus grande valeur acceptée</dd>
+<dt>column</dt>
+<dd>La colonne où commence le message (1 = début de la ligne)</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
 <p class="return">Le nombre saisi</p></td></tr>

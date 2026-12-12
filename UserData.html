@@ -49,7 +49,7 @@ Cette unité stocke et manipule les informations de l'utilisateur telles que la 
 </tr>
 <tr class="list">
 <td class="itemname">Enregistrement&nbsp;<a class="bold" href="UserData.TUser.html"><code>TUser</code></a></td>
-<td class="itemdesc">le profil de l'utilisateur avec sa forêt et ses statistiques</td>
+<td class="itemdesc">Le profil de l'utilisateur avec sa forêt et ses statistiques</td>
 </tr>
 </table>
 <span id="PasDoc-FuncsProcs"></span><h3 class="summary">Fonctions et procédures</h3>
@@ -144,7 +144,16 @@ Cette unité stocke et manipule les informations de l'utilisateur telles que la 
 </tr>
 <tr><td colspan="1">
 <p>
-Construit une date à partir de ses trois parties. </p>
+Construit une date à partir de ses trois parties. Aucune vérification de validité (par exemple mois entre 1 et 12) n'est faite.    </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>day</dt>
+<dd>Le jour du mois (1..31).</dd>
+<dt>month</dt>
+<dd>Le mois (1..12).</dd>
+<dt>year</dt>
+<dd>L'année (par exemple 2026).</dd>
+</dl>
 <h6 class="description_section">Retourne</h6>
 <p class="return">le TDate correspondant.</p></td></tr>
 </table>
@@ -153,7 +162,14 @@ Construit une date à partir de ses trois parties. </p>
 <td class="itemcode"><span id="getDay-TDate-"></span><code>function <strong>getDay</strong>(date: <a href="UserData.TDate.html">TDate</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>date</dt>
+<dd>La date à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le jour du mois de la date.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -161,7 +177,14 @@ Construit une date à partir de ses trois parties. </p>
 <td class="itemcode"><span id="getMonth-TDate-"></span><code>function <strong>getMonth</strong>(date: <a href="UserData.TDate.html">TDate</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>date</dt>
+<dd>La date à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le mois de la date.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -169,7 +192,14 @@ Construit une date à partir de ses trois parties. </p>
 <td class="itemcode"><span id="getYear-TDate-"></span><code>function <strong>getYear</strong>(date: <a href="UserData.TDate.html">TDate</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>date</dt>
+<dd>La date à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">L'année de la date.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -204,7 +234,14 @@ Donne le nombre d'arbres cultivés pour une espèce.   </p>
 <td class="itemcode"><span id="getNbSpecies-TForest-"></span><code>function <strong>getNbSpecies</strong>(forest: <a href="UserData.TForest.html">TForest</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>forest</dt>
+<dd>La forêt à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le nombre d'espèces différentes dans la forêt.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -256,7 +293,14 @@ Crée un nouvel utilisateur vierge. Le nom, le nom d'utilisateur et la descripti
 <td class="itemcode"><span id="getName-TUser-"></span><code>function <strong>getName</strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le nom affiché de l'utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -296,7 +340,14 @@ Définit le nom d'utilisateur. Aucune vérification d'unicité ni de format n'es
 <td class="itemcode"><span id="getUsername-TUser-"></span><code>function <strong>getUsername</strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le nom d'utilisateur (identifiant de connexion) de l'utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -320,7 +371,14 @@ Définit la description.  </p>
 <td class="itemcode"><span id="getUserDescription-TUser-"></span><code>function <strong>getUserDescription</strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">La description (biographie) de l'utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -344,7 +402,14 @@ Définit le nombre de sessions terminées.  </p>
 <td class="itemcode"><span id="getNbSessionsDone-TUser-"></span><code>function <strong>getNbSessionsDone</strong>(user: <a href="UserData.TUser.html">TUser</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le nombre total de sessions de concentration terminées par l'utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -368,7 +433,14 @@ Définit le nombre de cycles terminés.  </p>
 <td class="itemcode"><span id="getNbCyclesDone-TUser-"></span><code>function <strong>getNbCyclesDone</strong>(user: <a href="UserData.TUser.html">TUser</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le nombre total de cycles terminés par l'utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -392,7 +464,14 @@ Définit le temps de concentration total.  </p>
 <td class="itemcode"><span id="getTotalFocusTime-TUser-"></span><code>function <strong>getTotalFocusTime</strong>(user: <a href="UserData.TUser.html">TUser</a>): LongInt;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Le temps de concentration total, dans l'unité utilisée pour les durées des cycles.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -400,7 +479,14 @@ Définit le temps de concentration total.  </p>
 <td class="itemcode"><span id="getForest-TUser-"></span><code>function <strong>getForest</strong>(user: <a href="UserData.TUser.html">TUser</a>): <a href="UserData.TForest.html">TForest</a>;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur dont on veut la forêt.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">Une copie de la forêt de l'utilisateur. Modifier la copie ne change pas l'utilisateur ; utiliser addTree pour cultiver des arbres.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -408,7 +494,14 @@ Définit le temps de concentration total.  </p>
 <td class="itemcode"><span id="getJoinDate-TUser-"></span><code>function <strong>getJoinDate</strong>(user: <a href="UserData.TUser.html">TUser</a>): <a href="UserData.TDate.html">TDate</a>;</code></td>
 </tr>
 <tr><td colspan="1">
-<p class="nodescription">This item has no description.</p><h6 class="description_section">Retourne</h6>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>user</dt>
+<dd>L'utilisateur à consulter.</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
 <p class="return">La date de création du compte.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">

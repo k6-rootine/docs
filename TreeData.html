@@ -31,7 +31,7 @@
 <div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-Classes">Classes, interfaces, enregistrements et objets</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Fonctions et procédures</a></div><div class="one_section"><a class="section" href="#PasDoc-Types">Types</a></div><div class="one_section"><a class="section" href="#PasDoc-Constants">Constantes</a></div></div>
 <span id="PasDoc-Description"></span><h2 class="description">Description</h2>
 <p>
-Cette unité stoke les informations d'une espèce d'arbre ainsi que ses différentes phases de croissance (de la graine à la maturité)</p>
+Cette unité stocke les informations d'une espèce d'arbre ainsi que ses différentes phases de croissance (de la graine à la maturité)</p>
 <span id="PasDoc-Uses"></span><h2 class="overview">Aperçu</h2>
 <span id="PasDoc-Classes"></span><h3 class="cio">Classes, interfaces, enregistrements et objets</h3>
 <table class="classestable wide_list">
@@ -141,7 +141,7 @@ Retourne le caractère affiché à une position de la phase.</p>
 <dd>Ligne consultée.</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Le caractère à cette position, ou une espece si la position est en dehors de la grille.</p></td></tr>
+<p class="return">Le caractère à cette position, ou un espace si la position est en dehors de la grille.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
@@ -200,8 +200,8 @@ Modifie la couleur du caractère à une position de la phase.</p>
 <dt>phase</dt>
 <dd>La phase modifiée (passée par référence).</dd>
 <dt>horizontal</dt>
-<dd>Colonné modifiée.</dd>
-<dt>vertital</dt>
+<dd>Colonne modifiée.</dd>
+<dt>vertical</dt>
 <dd>Ligne modifiée.</dd>
 <dt>color</dt>
 <dd>Nouvelle couleur à appliquer à cette position.</dd>
@@ -317,7 +317,7 @@ Retourne une phase de croissance de l'arbre.</p>
 <p>
 Définit une phase de croissance de l'arbre.</p>
 <p>
- Si <code>phaseNb</code> dépasse <code>nbPhase</code>, celui-ci est automatiquememt étendu jusqu'à <code>phaseNb</code>. Ne fait rien si <code>phaseNb</code> dépasse <code>MAX_PHASE</code>.   </p>
+ Si <code>phaseNb</code> dépasse <code>nbPhase</code>, celui-ci est automatiquement étendu jusqu'à <code>phaseNb</code>. Ne fait rien si <code>phaseNb</code> dépasse <code>MAX_PHASE</code>.   </p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
 <dt>tree</dt>
