@@ -31,7 +31,7 @@
 <div class="one_section"><a class="section" href="#PasDoc-Description">Description</a></div><div class="one_section"><a class="section" href="#PasDoc-FuncsProcs">Fonctions et procédures</a></div><div class="one_section"><a class="section" href="#PasDoc-Constants">Constantes</a></div></div>
 <span id="PasDoc-Description"></span><h2 class="description">Description</h2>
 <p>
-Cette unité gère la lecture et l'écriture des fichiers de sauvegarde des utilisateurs et des arbres.</p>
+Cette unité gère la lecture et l'écriture des fichiers de sauvegarde des profils et des arbres.</p>
 <span id="PasDoc-Uses"></span><h2 class="overview">Aperçu</h2>
 <span id="PasDoc-FuncsProcs"></span><h3 class="summary">Fonctions et procédures</h3>
 <table class="summary wide_list">
@@ -83,7 +83,7 @@ Cette unité gère la lecture et l'écriture des fichiers de sauvegarde des util
 </tr>
 <tr><td colspan="1">
 <p>
-Vérifie si un utilisateur existe</p>
+Vérifie si un profil existe</p>
 <p>
  Elle cherche un fichier nommé <code>username.user</code> dans le dossier <code>PATH_USER</code>.  </p>
 <h6 class="description_section">Paramètres</h6>
@@ -92,7 +92,7 @@ Vérifie si un utilisateur existe</p>
 <dd>Le nom d'utilisateur à vérifier.</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Un booléen indiquant si l'utilisateur existe.</p></td></tr>
+<p class="return">Un booléen indiquant si le profil existe.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
@@ -100,7 +100,7 @@ Vérifie si un utilisateur existe</p>
 </tr>
 <tr><td colspan="1">
 <p>
-Enregistre un utilisateur dans un fichier. Crée/actualise <code>username.user</code> et remplace l'ancienne sauvegarde. Le pseudo doit être un nom de fichier valide, sans chemin.</p>
+Enregistre un profil dans un fichier. Crée/actualise <code>username.user</code> et remplace l'ancienne sauvegarde. Le pseudo doit être un nom de fichier valide, sans chemin.</p>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -109,9 +109,9 @@ Enregistre un utilisateur dans un fichier. Crée/actualise <code>username.user</
 </tr>
 <tr><td colspan="1">
 <p>
-Charge un utilisateur depuis son fichier</p>
+Charge un profil depuis son fichier</p>
 <p>
- Le pseudo doit être un nom de fichier valide, sans chemin. Retourne un <code>TUser</code> vide si l'utilisateur n'existe pas.  </p>
+ Le pseudo doit être un nom de fichier valide, sans chemin. Retourne un <code>TUser</code> vide si le profil n'existe pas.  </p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
 <dt>username</dt>
@@ -162,9 +162,9 @@ Charge une espèce d'arbre depuis son fichier</p>
 <p>
 Récupère la liste des espèces d'arbres disponibles</p>
 <p>
- Lit le fichier <code>species.txt</code> contenant la liste des espèces d'arbres disponibles et retourne un tableau de type <code>TStringArray</code>. </p>
+ Parcourt le dossier <code>PATH_TREE</code> et retient chaque fichier d'extension <code>FILE_EXT_TREE</code>, en ignorant les dossiers et les fichiers cachés. Le nom d'une espèce est celui du fichier, sans son extension. <br> Les noms sont triés par ordre alphabétique. </p>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Un <code>TStringArray</code> contenant les noms des espèces d'arbres disponibles, au maximum <code>MAX_SPECIES</code>.</p></td></tr>
+<p class="return">Un <code>TStringArray</code> contenant les noms des espèces d'arbres disponibles, ou un tableau vide si le dossier ne contient aucune espèce.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
@@ -194,7 +194,7 @@ Chemin vers le dossier contenant les données.</p>
 </tr>
 <tr><td colspan="1">
 <p>
-Chemin vers le dossier contenant les fichiers de sauvegarde des utilisateurs.</p>
+Chemin vers le dossier contenant les fichiers de sauvegarde des profils.</p>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -212,7 +212,7 @@ Chemin vers le dossier contenant les fichiers de sauvegarde des arbres.</p>
 </tr>
 <tr><td colspan="1">
 <p>
-Extension des fichiers de sauvegarde des utilisateurs.</p>
+Extension des fichiers de sauvegarde des profils.</p>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">

@@ -85,10 +85,10 @@ Cette unité stocke et manipule les informations de l'utilisateur telles que la 
 <td class="itemcode"><code>function <strong><a href="UserData.html#initialiseUser">initialiseUser</a></strong>(): <a href="UserData.TUser.html">TUser</a>;</code></td>
 </tr>
 <tr class="list visibility-published">
-<td class="itemcode"><code>function <strong><a href="UserData.html#getName-TUser-">getName</a></strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
+<td class="itemcode"><code>function <strong><a href="UserData.html#getFirstname-TUser-">getFirstname</a></strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>procedure <strong><a href="UserData.html#setName-TUser-string-">setName</a></strong>(var user: <a href="UserData.TUser.html">TUser</a>; name: string);</code></td>
+<td class="itemcode"><code>procedure <strong><a href="UserData.html#setFirstname-TUser-string-">setFirstname</a></strong>(var user: <a href="UserData.TUser.html">TUser</a>; firstname: string);</code></td>
 </tr>
 <tr class="list visibility-published">
 <td class="itemcode"><code>procedure <strong><a href="UserData.html#setUsername-TUser-string-">setUsername</a></strong>(var user: <a href="UserData.TUser.html">TUser</a>; username: string);</code></td>
@@ -284,13 +284,13 @@ Donne le nom de l'espèce à une position donnée.   </p>
 </tr>
 <tr><td colspan="1">
 <p>
-Crée un nouvel utilisateur vierge. Le nom, le nom d'utilisateur et la description sont vides, tous les compteurs valent 0, la forêt est vide, et joinDate est fixée à la date système du jour. </p>
+Crée un nouvel utilisateur vierge. Le prénom, le nom d'utilisateur et la description sont vides, tous les compteurs valent 0, la forêt est vide, et joinDate est fixée à la date système du jour. </p>
 <h6 class="description_section">Retourne</h6>
 <p class="return">Un nouvel utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="getName-TUser-"></span><code>function <strong>getName</strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
+<td class="itemcode"><span id="getFirstname-TUser-"></span><code>function <strong>getFirstname</strong>(user: <a href="UserData.TUser.html">TUser</a>): string;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -301,21 +301,21 @@ Crée un nouvel utilisateur vierge. Le nom, le nom d'utilisateur et la descripti
 <dd>L'utilisateur à consulter.</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Le nom affiché de l'utilisateur.</p></td></tr>
+<p class="return">Le prénom de l'utilisateur.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="setName-TUser-string-"></span><code>procedure <strong>setName</strong>(var user: <a href="UserData.TUser.html">TUser</a>; name: string);</code></td>
+<td class="itemcode"><span id="setFirstname-TUser-string-"></span><code>procedure <strong>setFirstname</strong>(var user: <a href="UserData.TUser.html">TUser</a>; firstname: string);</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
-Définit le nom affiché de l'utilisateur.  </p>
+Définit le prénom de l'utilisateur.  </p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
 <dt>user</dt>
 <dd>L'utilisateur à modifier.</dd>
-<dt>name</dt>
-<dd>Le nouveau nom.</dd>
+<dt>firstname</dt>
+<dd>Le nouveau prénom.</dd>
 </dl>
 </td></tr>
 </table>
@@ -502,7 +502,7 @@ Définit le temps de concentration total.  </p>
 <dd>L'utilisateur à consulter.</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">La date de création du compte.</p></td></tr>
+<p class="return">La date de création du profil.</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">

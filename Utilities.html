@@ -45,7 +45,7 @@ Cette unité regroupe les procédures et fonctions utilitaires du programme.</p>
 <td class="itemcode"><code>function <strong><a href="Utilities.html#isValidUsername-String-">isValidUsername</a></strong>(username: String): Boolean;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>function <strong><a href="Utilities.html#isValidName-String-">isValidName</a></strong>(fullname: String): Boolean;</code></td>
+<td class="itemcode"><code>function <strong><a href="Utilities.html#isValidFirstname-String-">isValidFirstname</a></strong>(firstname: String): Boolean;</code></td>
 </tr>
 <tr class="list visibility-published">
 <td class="itemcode"><code>function <strong><a href="Utilities.html#computeGrowthPhase-LongInt-LongInt-LongInt-">computeGrowthPhase</a></strong>(nbPhases, elapsed, duration: LongInt): LongInt;</code></td>
@@ -60,13 +60,13 @@ Cette unité regroupe les procédures et fonctions utilitaires du programme.</p>
 <td class="itemcode"><code>function <strong><a href="Utilities.html#waitKeyCodeUntil-Int64-LongInt-Char-Char-">waitKeyCodeUntil</a></strong>(deadline: Int64; countdownRow: LongInt; var key, code: Char): Boolean;</code></td>
 </tr>
 <tr class="list visibility-published">
-<td class="itemcode"><code>function <strong><a href="Utilities.html#readIntegerUntil-String-LongInt-LongInt-Int64-LongInt-Boolean-">readIntegerUntil</a></strong>(prompt: String; minValue, maxValue: LongInt; deadline: Int64; countdownRow: LongInt; var timedOut: Boolean): LongInt;</code></td>
+<td class="itemcode"><code>function <strong><a href="Utilities.html#readTextEsc-LongInt-String-Boolean-String-">readTextEsc</a></strong>(row: LongInt; prompt: String; toLower: Boolean; var text: String): Boolean;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>function <strong><a href="Utilities.html#readInteger-String-LongInt-LongInt-">readInteger</a></strong>(prompt: String; minValue, maxValue: LongInt): LongInt;</code></td>
+<td class="itemcode"><code>function <strong><a href="Utilities.html#readIntEsc-LongInt-LongInt-String-LongInt-LongInt-LongInt-">readIntEsc</a></strong>(row, column: LongInt; prompt: String; minValue, maxValue: LongInt; var value: LongInt): Boolean;</code></td>
 </tr>
 <tr class="list visibility-published">
-<td class="itemcode"><code>function <strong><a href="Utilities.html#readIntegerAt-String-LongInt-LongInt-LongInt-">readIntegerAt</a></strong>(prompt: String; minValue, maxValue, column: LongInt): LongInt;</code></td>
+<td class="itemcode"><code>function <strong><a href="Utilities.html#readDuration-String-LongInt-LongInt-">readDuration</a></strong>(title: String; maxMinutes: LongInt; var duration: LongInt): Boolean;</code></td>
 </tr>
 <tr class="list2 visibility-published">
 <td class="itemcode"><code>procedure <strong><a href="Utilities.html#enterArea-LongInt-LongInt-LongInt-LongInt-">enterArea</a></strong>(x1, y1, x2, y2: LongInt);</code></td>
@@ -75,9 +75,12 @@ Cette unité regroupe les procédures et fonctions utilitaires du programme.</p>
 <td class="itemcode"><code>procedure <strong><a href="Utilities.html#leaveArea">leaveArea</a></strong>();</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>function <strong><a href="Utilities.html#currentTick">currentTick</a></strong>(): Int64;</code></td>
+<td class="itemcode"><code>procedure <strong><a href="Utilities.html#enterCenteredArea-LongInt-">enterCenteredArea</a></strong>(width: LongInt);</code></td>
 </tr>
 <tr class="list visibility-published">
+<td class="itemcode"><code>function <strong><a href="Utilities.html#currentTick">currentTick</a></strong>(): Int64;</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code>function <strong><a href="Utilities.html#deadlineIn-LongInt-">deadlineIn</a></strong>(seconds: LongInt): Int64;</code></td>
 </tr>
 </table>
@@ -93,16 +96,28 @@ Cette unité regroupe les procédures et fonctions utilitaires du programme.</p>
 <td class="itemcode"><code><strong><a href="Utilities.html#KEY_ENTER">KEY_ENTER</a></strong> = #13;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code><strong><a href="Utilities.html#BORDER_WIDTH">BORDER_WIDTH</a></strong> = 121;</code></td>
+<td class="itemcode"><code><strong><a href="Utilities.html#KEY_LEFT_ARROW">KEY_LEFT_ARROW</a></strong> = #75;</code></td>
 </tr>
 <tr class="list visibility-published">
-<td class="itemcode"><code><strong><a href="Utilities.html#BORDER_HEIGHT">BORDER_HEIGHT</a></strong> = 35;</code></td>
+<td class="itemcode"><code><strong><a href="Utilities.html#KEY_RIGHT_ARROW">KEY_RIGHT_ARROW</a></strong> = #77;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code><strong><a href="Utilities.html#SCREEN_MARGIN_X">SCREEN_MARGIN_X</a></strong> = 4;</code></td>
+<td class="itemcode"><code><strong><a href="Utilities.html#KEY_ESC">KEY_ESC</a></strong> = #27;</code></td>
 </tr>
 <tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="Utilities.html#BORDER_WIDTH">BORDER_WIDTH</a></strong> = 121;</code></td>
+</tr>
+<tr class="list2 visibility-published">
+<td class="itemcode"><code><strong><a href="Utilities.html#BORDER_HEIGHT">BORDER_HEIGHT</a></strong> = 35;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="Utilities.html#SCREEN_MARGIN_X">SCREEN_MARGIN_X</a></strong> = 4;</code></td>
+</tr>
+<tr class="list2 visibility-published">
 <td class="itemcode"><code><strong><a href="Utilities.html#SCREEN_MARGIN_Y">SCREEN_MARGIN_Y</a></strong> = 2;</code></td>
+</tr>
+<tr class="list visibility-published">
+<td class="itemcode"><code><strong><a href="Utilities.html#CONTENT_ROW">CONTENT_ROW</a></strong> = 18;</code></td>
 </tr>
 </table>
 <h2 class="description">Description</h2>
@@ -160,7 +175,7 @@ Vérifie qu'un nom d'utilisateur est valide</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="isValidName-String-"></span><code>function <strong>isValidName</strong>(fullname: String): Boolean;</code></td>
+<td class="itemcode"><span id="isValidFirstname-String-"></span><code>function <strong>isValidFirstname</strong>(firstname: String): Boolean;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -169,7 +184,7 @@ Vérifie qu'un prénom est valide</p>
   </p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
-<dt>fullname</dt>
+<dt>firstname</dt>
 <dd>Le prénom à vérifier</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
@@ -260,74 +275,74 @@ Comme waitKeyUntil, mais garde le second code des touches spéciales</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="readIntegerUntil-String-LongInt-LongInt-Int64-LongInt-Boolean-"></span><code>function <strong>readIntegerUntil</strong>(prompt: String; minValue, maxValue: LongInt; deadline: Int64; countdownRow: LongInt; var timedOut: Boolean): LongInt;</code></td>
+<td class="itemcode"><span id="readTextEsc-LongInt-String-Boolean-String-"></span><code>function <strong>readTextEsc</strong>(row: LongInt; prompt: String; toLower: Boolean; var text: String): Boolean;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
-Lit un nombre entier compris dans un intervalle, avec une limite de temps éventuelle</p>
+Lit un texte touche par touche, avec possibilité d'annuler avec la touche Échap</p>
 <p>
-       </p>
+     </p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
+<dt>row</dt>
+<dd>La ligne de la fenêtre courante où le message et la saisie sont écrits</dd>
 <dt>prompt</dt>
 <dd>Le message affiché devant la saisie</dd>
-<dt>minValue</dt>
-<dd>La plus petite valeur acceptée</dd>
-<dt>maxValue</dt>
-<dd>La plus grande valeur acceptée</dd>
-<dt>deadline</dt>
-<dd>La fin de la saisie, en millisecondes, ou 0 s'il n'y a pas de limite de temps</dd>
-<dt>countdownRow</dt>
-<dd>La ligne de la fenêtre courante où le temps restant est affiché</dd>
-<dt>timedOut</dt>
-<dd>Vrai si la saisie s'est arrêtée parce que le temps est écoulé</dd>
+<dt>toLower</dt>
+<dd>Vrai pour convertir les lettres saisies en minuscules</dd>
+<dt>text</dt>
+<dd>Le texte saisi, ou une chaîne vide si l'utilisateur a annulé</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Le nombre saisi. Si le temps est écoulé, la valeur renvoyée n'est pas significative</p></td></tr>
+<p class="return">Faux si l'utilisateur a appuyé sur Échap. Vrai si la saisie a été validée avec Entrée</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="readInteger-String-LongInt-LongInt-"></span><code>function <strong>readInteger</strong>(prompt: String; minValue, maxValue: LongInt): LongInt;</code></td>
+<td class="itemcode"><span id="readIntEsc-LongInt-LongInt-String-LongInt-LongInt-LongInt-"></span><code>function <strong>readIntEsc</strong>(row, column: LongInt; prompt: String; minValue, maxValue: LongInt; var value: LongInt): Boolean;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
-Lit un nombre entier compris dans un intervalle, sans limite de temps</p>
+Lit un nombre entier compris dans un intervalle, à une position donnée, avec possibilité d'annuler avec la touche Échap</p>
 <p>
-    </p>
+ Le message d'erreur est écrit sur la ligne située sous la saisie, puis le nombre est redemandé jusqu'à ce qu'il soit valide.       </p>
 <h6 class="description_section">Paramètres</h6>
 <dl class="parameters">
-<dt>prompt</dt>
-<dd>Le message affiché devant la saisie</dd>
-<dt>minValue</dt>
-<dd>La plus petite valeur acceptée</dd>
-<dt>maxValue</dt>
-<dd>La plus grande valeur acceptée</dd>
-</dl>
-<h6 class="description_section">Retourne</h6>
-<p class="return">Le nombre saisi</p></td></tr>
-</table>
-<table class="detail visibility-published wide_list">
-<tr class="list visibility-published">
-<td class="itemcode"><span id="readIntegerAt-String-LongInt-LongInt-LongInt-"></span><code>function <strong>readIntegerAt</strong>(prompt: String; minValue, maxValue, column: LongInt): LongInt;</code></td>
-</tr>
-<tr><td colspan="1">
-<p>
-Lit un nombre entier compris dans un intervalle, à partir d'une colonne donnée de la ligne courante</p>
-<p>
- Le message d'erreur est écrit sur la ligne située sous la saisie.     </p>
-<h6 class="description_section">Paramètres</h6>
-<dl class="parameters">
-<dt>prompt</dt>
-<dd>Le message affiché devant la saisie</dd>
-<dt>minValue</dt>
-<dd>La plus petite valeur acceptée</dd>
-<dt>maxValue</dt>
-<dd>La plus grande valeur acceptée</dd>
+<dt>row</dt>
+<dd>La ligne de la fenêtre courante où le message et la saisie sont écrits</dd>
 <dt>column</dt>
 <dd>La colonne où commence le message (1 = début de la ligne)</dd>
+<dt>prompt</dt>
+<dd>Le message affiché devant la saisie</dd>
+<dt>minValue</dt>
+<dd>La plus petite valeur acceptée</dd>
+<dt>maxValue</dt>
+<dd>La plus grande valeur acceptée</dd>
+<dt>value</dt>
+<dd>Le nombre saisi. Si l'utilisateur a annulé, la valeur n'est pas significative</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
-<p class="return">Le nombre saisi</p></td></tr>
+<p class="return">Faux si l'utilisateur a appuyé sur Échap. Vrai si un nombre valide a été saisi</p></td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="readDuration-String-LongInt-LongInt-"></span><code>function <strong>readDuration</strong>(title: String; maxMinutes: LongInt; var duration: LongInt): Boolean;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Lit une durée en minutes et secondes, avec possibilité d'annuler avec la touche Échap</p>
+<p>
+ Le titre est écrit sur la ligne courante, les minutes et les secondes sur la ligne suivante et les messages d'erreur sur la ligne d'après. <br> Si le maximum est exactement maxMinutes minutes, les secondes ne sont pas demandées.    </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>title</dt>
+<dd>Le titre de la durée</dd>
+<dt>maxMinutes</dt>
+<dd>Le nombre maximal de minutes</dd>
+<dt>duration</dt>
+<dd>La durée saisie, en secondes. Si l'utilisateur a annulé, la valeur n'est pas significative</dd>
+</dl>
+<h6 class="description_section">Retourne</h6>
+<p class="return">Faux si l'utilisateur a appuyé sur Échap. Vrai si une durée valide a été saisie</p></td></tr>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
@@ -360,6 +375,22 @@ Restreint l'affichage à une zone rectangulaire du cadre</p>
 Remet l'affichage sur tout le cadre</p>
 <p>
  Annule enterArea : les coordonnées sont de nouveau celles du cadre entier.</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="enterCenteredArea-LongInt-"></span><code>procedure <strong>enterCenteredArea</strong>(width: LongInt);</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Restreint l'affichage à la zone de contenu, à partir de la colonne qui centre un texte d'une certaine largeur</p>
+<p>
+ </p>
+<h6 class="description_section">Paramètres</h6>
+<dl class="parameters">
+<dt>width</dt>
+<dd>La largeur du texte à centrer, en colonnes</dd>
+</dl>
 </td></tr>
 </table>
 <table class="detail visibility-published wide_list">
@@ -421,6 +452,33 @@ Touche Entrée</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
+<td class="itemcode"><span id="KEY_LEFT_ARROW"></span><code><strong>KEY_LEFT_ARROW</strong> = #75;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Touche flèche gauche</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="KEY_RIGHT_ARROW"></span><code><strong>KEY_RIGHT_ARROW</strong> = #77;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Touche flèche droite</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="KEY_ESC"></span><code><strong>KEY_ESC</strong> = #27;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Touche Échap</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
 <td class="itemcode"><span id="BORDER_WIDTH"></span><code><strong>BORDER_WIDTH</strong> = 121;</code></td>
 </tr>
 <tr><td colspan="1">
@@ -453,6 +511,15 @@ Distance, en colonnes, entre les bords gauche et droit du terminal verrouillé e
 <tr><td colspan="1">
 <p>
 Distance, en lignes, entre les bords haut et bas du terminal verrouillé et le cadre</p>
+</td></tr>
+</table>
+<table class="detail visibility-published wide_list">
+<tr class="list visibility-published">
+<td class="itemcode"><span id="CONTENT_ROW"></span><code><strong>CONTENT_ROW</strong> = 18;</code></td>
+</tr>
+<tr><td colspan="1">
+<p>
+Première ligne du contenu d'un écran, sous le titre</p>
 </td></tr>
 </table>
 <hr><span class="appinfo"><em>Produit par <a href="https://pasdoc.github.io/">PasDoc 1.0.4</a>. </em>
