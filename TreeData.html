@@ -54,16 +54,16 @@ Cette unité stocke les informations d'une espèce d'arbre ainsi que ses différ
 <td class="itemcode"><code>function <strong><a href="TreeData.html#initialisePhase">initialisePhase</a></strong>(): <a href="TreeData.TPhase.html">TPhase</a>;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>function <strong><a href="TreeData.html#getElement-TPhase-LongInt-LongInt-">getElement</a></strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt): Char;</code></td>
+<td class="itemcode"><code>function <strong><a href="TreeData.html#getElement-TPhase-LongInt-LongInt-">getElement</a></strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt): Char;</code></td>
 </tr>
 <tr class="list visibility-published">
-<td class="itemcode"><code>procedure <strong><a href="TreeData.html#setElement-TPhase-LongInt-LongInt-Char-">setElement</a></strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt; character: Char);</code></td>
+<td class="itemcode"><code>procedure <strong><a href="TreeData.html#setElement-TPhase-LongInt-LongInt-Char-">setElement</a></strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt; character: Char);</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code>function <strong><a href="TreeData.html#getColor-TPhase-LongInt-LongInt-">getColor</a></strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt): <a href="TreeData.html#TColor">TColor</a>;</code></td>
+<td class="itemcode"><code>function <strong><a href="TreeData.html#getColor-TPhase-LongInt-LongInt-">getColor</a></strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt): <a href="TreeData.html#TColor">TColor</a>;</code></td>
 </tr>
 <tr class="list visibility-published">
-<td class="itemcode"><code>procedure <strong><a href="TreeData.html#setColor-TPhase-LongInt-LongInt-TColor-">setColor</a></strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt; color: <a href="TreeData.html#TColor">TColor</a>);</code></td>
+<td class="itemcode"><code>procedure <strong><a href="TreeData.html#setColor-TPhase-LongInt-LongInt-TColor-">setColor</a></strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt; color: <a href="TreeData.html#TColor">TColor</a>);</code></td>
 </tr>
 <tr class="list2 visibility-published">
 <td class="itemcode"><code>function <strong><a href="TreeData.html#initialiseTree">initialiseTree</a></strong>(): <a href="TreeData.TTree.html">TTree</a>;</code></td>
@@ -99,10 +99,10 @@ Cette unité stocke les informations d'une espèce d'arbre ainsi que ses différ
 <span id="PasDoc-Constants"></span><h3 class="summary">Constantes</h3>
 <table class="summary wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><code><strong><a href="TreeData.html#MAX_VERTICAL">MAX_VERTICAL</a></strong> = 35;</code></td>
+<td class="itemcode"><code><strong><a href="TreeData.html#MAX_Y">MAX_Y</a></strong> = 35;</code></td>
 </tr>
 <tr class="list2 visibility-published">
-<td class="itemcode"><code><strong><a href="TreeData.html#MAX_HORIZONTAL">MAX_HORIZONTAL</a></strong> = 80;</code></td>
+<td class="itemcode"><code><strong><a href="TreeData.html#MAX_X">MAX_X</a></strong> = 80;</code></td>
 </tr>
 <tr class="list visibility-published">
 <td class="itemcode"><code><strong><a href="TreeData.html#MAX_PHASE">MAX_PHASE</a></strong> = 10;</code></td>
@@ -124,7 +124,7 @@ Construit une phase vide.</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="getElement-TPhase-LongInt-LongInt-"></span><code>function <strong>getElement</strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt): Char;</code></td>
+<td class="itemcode"><span id="getElement-TPhase-LongInt-LongInt-"></span><code>function <strong>getElement</strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt): Char;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -135,9 +135,9 @@ Retourne le caractère affiché à une position de la phase.</p>
 <dl class="parameters">
 <dt>phase</dt>
 <dd>La phase consultée.</dd>
-<dt>horizontal</dt>
+<dt>x</dt>
 <dd>Colonne consultée.</dd>
-<dt>vertical</dt>
+<dt>y</dt>
 <dd>Ligne consultée.</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
@@ -145,7 +145,7 @@ Retourne le caractère affiché à une position de la phase.</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="setElement-TPhase-LongInt-LongInt-Char-"></span><code>procedure <strong>setElement</strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt; character: Char);</code></td>
+<td class="itemcode"><span id="setElement-TPhase-LongInt-LongInt-Char-"></span><code>procedure <strong>setElement</strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt; character: Char);</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -156,9 +156,9 @@ Modifie le caractère affiché à une position de la phase.</p>
 <dl class="parameters">
 <dt>phase</dt>
 <dd>La phase modifiée (passée par référence)</dd>
-<dt>horizontal</dt>
+<dt>x</dt>
 <dd>Colonne modifiée.</dd>
-<dt>vertical</dt>
+<dt>y</dt>
 <dd>Ligne modifiée.</dd>
 <dt>character</dt>
 <dd>Nouveau caractère à afficher à cette position.</dd>
@@ -167,7 +167,7 @@ Modifie le caractère affiché à une position de la phase.</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="getColor-TPhase-LongInt-LongInt-"></span><code>function <strong>getColor</strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt): <a href="TreeData.html#TColor">TColor</a>;</code></td>
+<td class="itemcode"><span id="getColor-TPhase-LongInt-LongInt-"></span><code>function <strong>getColor</strong>(phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt): <a href="TreeData.html#TColor">TColor</a>;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -178,9 +178,9 @@ Retourne la couleur du caractère à une position de la phase.</p>
 <dl class="parameters">
 <dt>phase</dt>
 <dd>La phase consultée.</dd>
-<dt>horizontal</dt>
+<dt>x</dt>
 <dd>Colonne consultée.</dd>
-<dt>vertical</dt>
+<dt>y</dt>
 <dd>Ligne consultée.</dd>
 </dl>
 <h6 class="description_section">Retourne</h6>
@@ -188,7 +188,7 @@ Retourne la couleur du caractère à une position de la phase.</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="setColor-TPhase-LongInt-LongInt-TColor-"></span><code>procedure <strong>setColor</strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; horizontal, vertical: LongInt; color: <a href="TreeData.html#TColor">TColor</a>);</code></td>
+<td class="itemcode"><span id="setColor-TPhase-LongInt-LongInt-TColor-"></span><code>procedure <strong>setColor</strong>(var phase: <a href="TreeData.TPhase.html">TPhase</a>; x, y: LongInt; color: <a href="TreeData.html#TColor">TColor</a>);</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -199,9 +199,9 @@ Modifie la couleur du caractère à une position de la phase.</p>
 <dl class="parameters">
 <dt>phase</dt>
 <dd>La phase modifiée (passée par référence).</dd>
-<dt>horizontal</dt>
+<dt>x</dt>
 <dd>Colonne modifiée.</dd>
-<dt>vertical</dt>
+<dt>y</dt>
 <dd>Ligne modifiée.</dd>
 <dt>color</dt>
 <dd>Nouvelle couleur à appliquer à cette position.</dd>
@@ -396,7 +396,7 @@ Couleur d'un caractère affiché à l'écran
 <h3 class="detail">Constantes</h3>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="MAX_VERTICAL"></span><code><strong>MAX_VERTICAL</strong> = 35;</code></td>
+<td class="itemcode"><span id="MAX_Y"></span><code><strong>MAX_Y</strong> = 35;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
@@ -405,7 +405,7 @@ Nombre de lignes de la grille d'affichage d'une phase.</p>
 </table>
 <table class="detail visibility-published wide_list">
 <tr class="list visibility-published">
-<td class="itemcode"><span id="MAX_HORIZONTAL"></span><code><strong>MAX_HORIZONTAL</strong> = 80;</code></td>
+<td class="itemcode"><span id="MAX_X"></span><code><strong>MAX_X</strong> = 80;</code></td>
 </tr>
 <tr><td colspan="1">
 <p>
